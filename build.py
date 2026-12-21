@@ -17,10 +17,17 @@ CONFIG = {
     "hours": "",                  # e.g. "Mon–Sat 7am–6pm"
     "license_line": "",           # e.g. "Fully insured. TX registration #..."
     "social": [],                 # e.g. ["https://www.facebook.com/...", "https://www.instagram.com/..."]
-    "hero_image": "",             # e.g. "/assets/photos/hero.jpg" (also the video's poster frame)
-    "hero_video": "",             # e.g. "/assets/video/hero.mp4": muted, looping jobsite/drone clip, under ~8 MB
+    "hero_image": "/assets/photos/hero-poster.jpg",             # e.g. "/assets/photos/hero.jpg" (also the video's poster frame)
+    "hero_video": "/assets/video/hero.mp4",             # e.g. "/assets/video/hero.mp4": muted, looping jobsite/drone clip, under ~8 MB
     "reviews": [],                # real reviews only, e.g. [{"name": "Sarah M.", "area": "Highland Park", "text": "..."}]
-    "projects": [],               # e.g. [{"title": "Highland Park covered patio + kitchen", "photo": "/assets/photos/hp-1.jpg", "tag": "Design & Build"}]
+    "projects": [
+        {"title": "Terraced stone walls, step lighting and putting green", "photo": "/assets/photos/terrace-lighting.jpg", "tag": "Hardscape · Lighting · Turf"},
+        {"title": "Pool surround and turf", "photo": "/assets/photos/pool-turf-after.jpg", "before": "/assets/photos/pool-turf-before.jpg", "tag": "Hardscape · Turf"},
+        {"title": "Composite deck with aluminum rail", "photo": "/assets/photos/composite-deck-after.jpg", "before": "/assets/photos/composite-deck-before.jpg", "tag": "Decks"},
+        {"title": "Cedar deck built around a live oak", "photo": "/assets/photos/cedar-deck-after.jpg", "before": "/assets/photos/cedar-deck-before.jpg", "tag": "Decks"},
+        {"title": "Board-on-board cedar fence, stained", "photo": "/assets/photos/fence-corner-after.jpg", "before": "/assets/photos/fence-before.jpg", "tag": "Fences"},
+        {"title": "Stepped cedar fence with cap and trim", "photo": "/assets/photos/fence-stepped-cap.jpg", "tag": "Fences"},
+    ],               # e.g. [{"title": "Highland Park covered patio + kitchen", "photo": "/assets/photos/hp-1.jpg", "tag": "Design & Build"}]
 }
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -49,16 +56,26 @@ SERVICES = [
          intro="Fire turns a patio into a place people stay. We build wood-burning and gas fireplaces and fire pits that fit the scale of your yard and your house.",
          includes=["Wood-burning and gas outdoor fireplaces", "Gas fire pits and fire tables", "Stone, brick and stucco finishes", "Gas line runs and ignition", "Proper clearances, hearths and spark protection", "Seating walls built in"],
          why="A fireplace is a structure with real weight and real heat. We engineer the footing and clearances first, then make it look good."),
-    dict(slug="hardscape", title="Hardscape and pavers", kw="Hardscape and paver contractor",
-         short="Pavers, stone and concrete that drain right and stay level.",
+    dict(slug="hardscape", photo="/assets/photos/terrace-lighting.jpg", title="Hardscape and walls", kw="Hardscape and paver contractor",
+         short="Stone walls, steps, pavers and turf, built on a base that drains right and stays level.",
          intro="Everything else sits on the hardscape. Patios, walkways, steps and seating walls, built on a base that won't heave in Dallas clay.",
          includes=["Paver, natural stone and concrete patios", "Walkways, steps and landings", "Seating and retaining walls", "Base prep for expansive clay soils", "Grading and drainage", "Pool deck extensions"],
          why="Most hardscape failures happen under the surface. We dig, compact and drain it right so what you see stays flat."),
-    dict(slug="lighting-and-audio", title="Lighting and audio", kw="Outdoor lighting and audio installer",
+    dict(slug="lighting-and-audio", photo="/assets/photos/hero-poster.jpg", title="Lighting and audio", kw="Outdoor lighting and audio installer",
          short="Low-voltage lighting, fans and sound, wired in during the build, not bolted on after.",
          intro="Lighting is what makes an outdoor space usable after sunset and makes the house look right from the street. We plan it with the build so wires are hidden and fixtures land where they should.",
          includes=["Landscape and architectural lighting", "Patio, step and wall lighting", "Ceiling fans and heaters", "Outdoor speakers and TV mounting", "Smart controls and timers", "Concealed wiring planned during construction"],
          why="Wiring is easy when the walls and ceilings are still open. We plan it on day one, so you never see a cord."),
+    dict(slug="decks", photo="/assets/photos/composite-deck-after.jpg", title="Decks", kw="Deck builder",
+         short="Composite and cedar decks on new framing, with rails and steps built to last.",
+         intro="A rotted or sagging deck drags down the whole yard. We tear it out to the ground, rebuild the framing right and finish it in low-maintenance composite or real cedar.",
+         includes=["Full tear-out and haul-off of old decking", "New pressure-treated framing with proper hangers and spacing", "Composite decking or cedar", "Aluminum, cable or wood railings", "Steps, landings and built-in borders", "Decks built around trees and tied into patios"],
+         why="Most deck problems start in the frame. We rebuild the structure first, so the boards on top stay flat and solid."),
+    dict(slug="fences", photo="/assets/photos/fence-stepped-cap.jpg", title="Fences", kw="Cedar fence builder",
+         short="Board-on-board cedar fences with cap and trim, stained and built straight.",
+         intro="A good fence is privacy, security and curb appeal in one. We build cedar fences on steel posts, finished with cap and trim and stained to last.",
+         includes=["Board-on-board and side-by-side cedar", "Steel posts set in concrete", "Cap and trim, stepped tops on slopes", "Stain and seal", "Matching gates and hardware", "Old fence removal and haul-off"],
+         why="We set every post plumb and every top line straight, even on a slope. The difference shows from the street."),
 ]
 
 AREAS = [
@@ -135,6 +152,8 @@ AREAS += [
          ]),
 ]
 OTHER_AREAS = ["Bluffview", "Lakewood", "North Dallas", "Lake Highlands", "Devonshire", "Greenway Parks"]
+
+SERVICES.sort(key=lambda x: 'photo' not in x)
 
 COMPARE = [
     ("Who you call", "One project manager, start to finish", "A different sub for every trade"),
@@ -308,8 +327,14 @@ def reviews_html():
 
 def projects_html():
     if not C["projects"]: return ""
-    cards = "".join(f'<figure class="project" style="margin:0"><img src="{p["photo"]}" alt="{E(p["title"])}" loading="lazy" width="1200" height="900"><figcaption><span class="tag">{E(p.get("tag", "Design & Build"))}</span><h3 class="serif">{E(p["title"])}</h3></figcaption></figure>' for p in C["projects"])
-    return f'<section id="projects"><div class="wrap"><div class="sec-head"><div><span class="label">Our work</span><h2 class="serif">Recent projects</h2></div><p>Real jobs, real yards. Every project designed, permitted and built by New Image.</p></div><div class="projects">{cards}</div></div></section>'
+    def card(p):
+        if p.get("before"):
+            media = (f'<div class="ba"><figure><img src="{p["before"]}" alt="Before: {E(p["title"])}" loading="lazy" width="800" height="600"><figcaption>Before</figcaption></figure>'
+                     f'<figure><img src="{p["photo"]}" alt="After: {E(p["title"])} by New Image" loading="lazy" width="800" height="600"><figcaption>After</figcaption></figure></div>')
+        else:
+            media = f'<img src="{p["photo"]}" alt="{E(p["title"])} by New Image Outdoor Living" loading="lazy" width="1200" height="900">'
+        return f'<article class="project">{media}<span class="tag">{E(p.get("tag", "Design & Build"))}</span><h3 class="serif">{E(p["title"])}</h3></article>'
+    return f'<section id="projects"><div class="wrap"><div class="sec-head"><div><span class="label">Our work</span><h2 class="serif">Real jobs. Before and after.</h2></div><p>Every photo here is a New Image project, shot by our crew on site.</p></div><div class="projects">{"".join(card(p) for p in C["projects"])}</div></div></section>'
 
 
 def hero_media():
