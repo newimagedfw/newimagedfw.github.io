@@ -17,7 +17,10 @@ CONFIG = {
     "hours": "",                  # e.g. "Mon–Sat 7am–6pm"
     "license_line": "",           # e.g. "Fully insured. TX registration #..."
     "social": [],                 # e.g. ["https://www.facebook.com/...", "https://www.instagram.com/..."]
-    "hero_image": "",             # e.g. "/assets/photos/hero.jpg"
+    "hero_image": "",             # e.g. "/assets/photos/hero.jpg" (also the video's poster frame)
+    "hero_video": "",             # e.g. "/assets/video/hero.mp4": muted, looping jobsite/drone clip, under ~8 MB
+    "reviews": [],                # real reviews only, e.g. [{"name": "Sarah M.", "area": "Highland Park", "text": "..."}]
+    "projects": [],               # e.g. [{"title": "Highland Park covered patio + kitchen", "photo": "/assets/photos/hp-1.jpg", "tag": "Design & Build"}]
 }
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -102,20 +105,67 @@ STEPS = [
     ("Build", "Our crews, on schedule, with updates from your project manager."),
     ("Walkthrough", "We review every detail together and hand it over finished."),
 ]
-CHECK = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9CED6" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>'
-LIGHT_CHECK = CHECK.replace("#C9CED6", "#0045AA")
+
+# ---- More areas (each gets its own page) ----
+AREAS += [
+    dict(slug="preston-hollow", name="Preston Hollow", full="Preston Hollow, Dallas, TX", zips="75225, 75229, 75230",
+         intro="Preston Hollow estates have the room for a real outdoor program: covered living, a full kitchen, fire and a pool deck that ties it together. The job is making it feel like one design, not six projects bolted together.",
+         body=[
+             ("One plan for the whole yard", "Large lots invite piecemeal projects. We plan the full outdoor program up front, then build it in one phase or in stages that still fit together."),
+             ("Structure that matches the house", "Covered patios and pavilions with roofing, columns and trim matched to the main house, engineered for the span."),
+             ("City of Dallas permits handled", "Preston Hollow is in the City of Dallas. We prepare the drawings, pull the permits and meet the inspectors."),
+             ("Estate-level finish", "Stone, lighting, audio and fire planned together, so every wire and gas line is hidden before the finishes go on."),
+         ],
+         faqs=[
+             ("Do you build in Preston Hollow?", "Yes. Preston Hollow is a core service area, along with Highland Park and University Park."),
+             ("Can you build an outdoor kitchen and covered patio as one project?", "Yes. That is what turnkey means for us: one design, one contract, one project manager."),
+             ("Do you handle City of Dallas permits?", "Yes. Permits and inspections are part of every project."),
+         ]),
+    dict(slug="dallas", name="Dallas", full="Dallas, TX", zips="Dallas County",
+         intro="New Image designs and builds outdoor living spaces across Dallas: covered patios, pergolas, outdoor kitchens, fireplaces, hardscape and lighting. One team from first sketch to final walkthrough.",
+         body=[
+             ("Built for North Texas weather", "Hundred-degree summers, hail, wind and expansive clay soil. We engineer covers, footings and hardscape for the conditions here."),
+             ("Roofing roots", "We started in roofing. Patio covers tie into your roof the right way, so they stay dry and look original."),
+             ("Permits handled", "We pull permits with the City of Dallas and surrounding cities and manage every inspection."),
+             ("One point of contact", "One project manager runs your job from design approval to final walkthrough."),
+         ],
+         faqs=[
+             ("What areas of Dallas do you serve?", "We focus on Highland Park, University Park, Preston Hollow and the neighborhoods around them, and take select projects across Dallas."),
+             ("Do you design and build?", "Yes. Design, permits, construction and cleanup are all handled by us."),
+         ]),
+]
+OTHER_AREAS = ["Bluffview", "Lakewood", "North Dallas", "Lake Highlands", "Devonshire", "Greenway Parks"]
+
+COMPARE = [
+    ("Who you call", "One project manager, start to finish", "A different sub for every trade"),
+    ("Price", "Locked in writing before we build", "Change orders once work starts"),
+    ("Permits", "We pull them and pass inspections", "Often left to the homeowner"),
+    ("Patio cover tie-in", "Roofing crew flashes and seals it", "Framer guesses at the roofline"),
+    ("Jobsite", "Cleaned every day", "Cleaned at the end, maybe"),
+]
+
+HOME_FAQS = [
+    ("What does turnkey outdoor living mean?", "We handle everything: design, engineering, permits, every trade, cleanup and the final walkthrough. You approve the design and price, and we deliver the finished space."),
+    ("Where do you build?", "Highland Park, University Park, Preston Hollow and the surrounding Dallas neighborhoods."),
+    ("Do you handle permits?", "Yes. We prepare the drawings, file with your city and manage every inspection."),
+    ("Can you match a new patio cover to my existing roof?", "Yes. We started in roofing, so we tie the cover into your roofline and match materials so it looks original."),
+    ("How do I get started?", "Call or book a design consultation. We walk the yard, hear what you want and give you straight answers on scope and budget."),
+]
+
+CHECK = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#002779" stroke-width="2.2"><path d="M4 12l5 5L20 6"/></svg>'
 
 C = CONFIG
 def url(path): return C["site_url"].rstrip("/") + path
 def tel(): return "tel:+1" + "".join(ch for ch in C["phone"] if ch.isdigit())[-10:]
+def jsonld(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
 def business_schema():
     d = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": url("/#business"),
          "name": C["name"], "legalName": C["legal_name"], "url": url("/"), "logo": url("/assets/logo.png"),
          "image": url("/assets/og-image.jpg"), "slogan": "Design | Build | Elevate",
-         "description": "Turnkey, white-glove outdoor living design and construction in Dallas, Highland Park and University Park: covered patios, pergolas, outdoor kitchens, fireplaces, hardscape and lighting.",
-         "areaServed": [{"@type": "City", "name": a["full"]} for a in AREAS] + [{"@type": "City", "name": "Dallas, TX"}],
+         "description": "Turnkey luxury outdoor living design and construction in Highland Park, University Park, Preston Hollow and Dallas: covered patios, pergolas, outdoor kitchens, fireplaces, hardscape and lighting.",
+         "areaServed": [{"@type": "Place", "name": a["full"]} for a in AREAS],
          "knowsAbout": [s["title"] for s in SERVICES]}
     if C["phone"]: d["telephone"] = C["phone"]
     if C["email"]: d["email"] = C["email"]
@@ -125,9 +175,6 @@ def business_schema():
     d["address"] = addr
     if C["social"]: d["sameAs"] = C["social"]
     return d
-
-
-def jsonld(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
 def crumbs_schema(items):
@@ -140,19 +187,22 @@ def faq_schema(faqs):
             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
 
 
-def page(path, title, desc, body, current="", schema=()):
-    nav = [("Services", "/services/"), ("Highland Park", "/highland-park/"), ("University Park", "/university-park/"), ("Process", "/#process"), ("Contact", "/contact/")]
+def phone_link(cls="tel"):
+    return f'<a class="{cls}" href="{tel()}">{E(C["phone"])}</a>' if C["phone"] else ""
+
+
+def page(path, title, desc, body, current="", schema=(), noindex=False):
+    nav = [("Services", "/services/"), ("Highland Park", "/highland-park/"), ("Areas we serve", "/service-areas/"), ("Process", "/#process"), ("Contact", "/contact/")]
     navhtml = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{n}</a>' for n, h in nav)
-    telhtml = f'<a class="tel" href="{tel()}">{E(C["phone"])}</a>' if C["phone"] else ""
-    sticky = ""
-    if C["phone"]:
-        sticky = f'<div class="sticky-call"><a href="{tel()}">Call now</a><a href="/contact/">Get a consult</a></div>'
+    sticky = f'<div class="sticky-call"><a href="{tel()}">Call now</a><a href="/contact/">Book a consult</a></div>' if C["phone"] else ""
     contact_lines = []
     if C["phone"]: contact_lines.append(f'<li><a href="{tel()}">{E(C["phone"])}</a></li>')
     if C["email"]: contact_lines.append(f'<li><a href="mailto:{E(C["email"])}">{E(C["email"])}</a></li>')
     if C["hours"]: contact_lines.append(f'<li>{E(C["hours"])}</li>')
-    contact_lines.append('<li><a href="/contact/">Book a design consult</a></li>')
+    contact_lines.append('<li><a href="/contact/">Schedule a design consultation</a></li>')
     schemas = "".join(jsonld(s) for s in (business_schema(),) + tuple(schema))
+    robots = "noindex" if noindex else "index, follow, max-image-preview:large"
+    top = f'<div class="topbar"><div class="wrap"><span class="hide-sm">Luxury outdoor living · Highland Park · University Park · Preston Hollow</span><span>Call {phone_link("")}</span></div></div>' if C["phone"] else ""
     return f"""<!doctype html>
 <html lang="en-US">
 <head>
@@ -161,8 +211,8 @@ def page(path, title, desc, body, current="", schema=()):
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url(path)}">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0C0F14">
+<meta name="robots" content="{robots}">
+<meta name="theme-color" content="#0F1A2E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{E(C['name'])}">
 <meta property="og:title" content="{E(title)}">
@@ -177,16 +227,17 @@ def page(path, title, desc, body, current="", schema=()):
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 {schemas}
 </head>
 <body>
-<a href="#main" class="eb" style="position:absolute;left:-9999px" onfocus="this.style.left='8px'">Skip to content</a>
+<a href="#main" class="label" style="position:absolute;left:-9999px" onfocus="this.style.left='8px'">Skip to content</a>
+{top}
 <header class="site-header"><div class="wrap">
-<a href="/" aria-label="{E(C['name'])} home"><img src="/assets/logo-reversed.png" alt="{E(C['name'])}" width="487" height="160"></a>
+<a class="logo" href="/" aria-label="{E(C['name'])} home"><img src="/assets/logo.png" alt="{E(C['name'])}" width="{LOGO_W}" height="160"></a>
 <nav class="nav" id="nav" aria-label="Main">{navhtml}</nav>
-<div class="head-cta">{telhtml}<a class="btn" href="/contact/">Book a consult</a>
+<div class="head-cta">{phone_link()}<a class="btn" href="/contact/">Schedule a consult</a>
 <button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button></div>
 </div></header>
 <main id="main">
@@ -194,9 +245,9 @@ def page(path, title, desc, body, current="", schema=()):
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
-<div><img src="/assets/logo-reversed.png" alt="{E(C['name'])}" width="183" height="60" loading="lazy"><p>Turnkey outdoor living design and construction for Dallas, Highland Park and University Park. Design | Build | Elevate.</p></div>
+<div><img class="logo" src="/assets/logo-reversed.png" alt="{E(C['name'])}" width="{LOGO_W // 2}" height="80" loading="lazy"><p>Turnkey luxury outdoor living for Highland Park, University Park, Preston Hollow and Dallas. Design | Build | Elevate.</p></div>
 <div><h2>Services</h2><ul>{''.join(f'<li><a href="/services/{s["slug"]}/">{E(s["title"])}</a></li>' for s in SERVICES)}</ul></div>
-<div><h2>Service areas</h2><ul>{''.join(f'<li><a href="/{a["slug"]}/">{E(a["name"])}</a></li>' for a in AREAS)}<li><a href="/service-areas/">All areas</a></li></ul></div>
+<div><h2>Areas we serve</h2><ul>{''.join(f'<li><a href="/{a["slug"]}/">{E(a["name"])}</a></li>' for a in AREAS)}</ul></div>
 <div><h2>Contact</h2><ul>{''.join(contact_lines)}</ul></div>
 </div>
 <p class="legal">© {datetime.date.today().year} {E(C['legal_name'])}.{(' ' + E(C['license_line'])) if C['license_line'] else ''}</p>
@@ -207,138 +258,169 @@ def page(path, title, desc, body, current="", schema=()):
 """
 
 
-def cta_band(heading="Tell us what you want. We'll tell you what it takes."):
-    return f"""<section class="band"><div class="wrap split" style="align-items:center">
-<div><p class="eb" style="color:#C9CED6">Start here</p><h2 class="hd">{E(heading)}</h2></div>
-<div><p class="lead" style="color:#D6DEEE">Straight answers on scope, timeline and budget at the first meeting.</p><div class="cta-row"><a class="btn" href="/contact/" style="background:#fff;color:#002779;border-color:#fff">Book a design consult</a>{f'<a class="btn ghost" href="{tel()}">Call {E(C["phone"])}</a>' if C['phone'] else ''}</div></div>
+def page_hero(crumbs, label, h1, lead, ctas=True):
+    cr = " / ".join((f'<a href="{p}">{E(n)}</a>' if p else E(n)) for n, p in crumbs)
+    cta = f'<div class="cta-row"><a class="btn" href="/contact/">Schedule a design consultation</a>{f"<a class=\"btn line\" href=\"{tel()}\">Call {E(C["phone"])}</a>" if C["phone"] else ""}</div>' if ctas else ""
+    return f"""<section class="page-hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>
+<span class="label">{E(label)}</span><h1 class="serif">{h1}</h1>
+<p class="lead" style="margin-top:24px">{E(lead)}</p>{cta}
 </div></section>"""
 
 
-def service_cards(link=True):
+def cta_band(heading="Ready to make the backyard the best room in the house?"):
+    return f"""<section class="band"><div class="wrap split" style="align-items:center">
+<div><span class="label">Start here</span><h2 class="serif">{E(heading)}</h2></div>
+<div><p class="lead" style="color:#D6DBE3">We walk the yard, hear what you want and give you straight answers on scope, timeline and budget.</p><div class="cta-row"><a class="btn white" href="/contact/">Schedule a design consultation</a>{f'<a class="btn clear" href="{tel()}">Call {E(C["phone"])}</a>' if C['phone'] else ''}</div></div>
+</div></section>"""
+
+
+def tiles(items=None):
     out = []
-    for i, s in enumerate(SERVICES):
-        out.append(f'<a class="card" href="/services/{s["slug"]}/"><span class="num">{i+1:02d}</span><h3 class="hd">{E(s["title"])}</h3><p>{E(s["short"])}</p><span class="more">{E(s["title"])} details →</span></a>')
-    return '<div class="cards">' + "".join(out) + "</div>"
+    for i, s in enumerate(items or SERVICES):
+        img = f'<img src="{s["photo"]}" alt="{E(s["title"])} by New Image Outdoor Living" loading="lazy">' if s.get("photo") else f'<span class="n" aria-hidden="true">{i+1:02d}</span>'
+        out.append(f'<a class="tile" href="/services/{s["slug"]}/"><div class="ph">{img}</div><div class="tx"><h3 class="serif">{E(s["title"])}</h3><p>{E(s["short"])}</p><span class="more">Explore {E(s["title"].lower())} →</span></div></a>')
+    return '<div class="tiles">' + "".join(out) + "</div>"
 
 
-def checks(items, light=False):
-    ic = LIGHT_CHECK if light else CHECK
-    return '<ul class="checks">' + "".join(f"<li>{ic}<div><strong>{E(t)}</strong>{f'<span>{E(b)}</span>' if b else ''}</div></li>" for t, b in items) + "</ul>"
+def checks(items):
+    return '<ul class="checks">' + "".join(f"<li>{CHECK}<div><strong>{t}</strong>{f'<span>{E(b)}</span>' if b else ''}</div></li>" for t, b in items) + "</ul>"
 
 
 def steps_html():
-    return '<ol class="steps">' + "".join(f'<li><span class="n">{i+1:02d}</span><h3 class="hd">{E(t)}</h3><p>{E(b)}</p></li>' for i, (t, b) in enumerate(STEPS)) + "</ol>"
+    return '<ol class="steps">' + "".join(f'<li><span class="n">{i+1:02d}</span><h3 class="serif">{E(t)}</h3><p>{E(b)}</p></li>' for i, (t, b) in enumerate(STEPS)) + "</ol>"
+
+
+def compare_html():
+    rows = "".join(f'<tr><th scope="row">{E(a)}</th><td class="us">{E(b)}</td><td>{E(c)}</td></tr>' for a, b, c in COMPARE)
+    return f'<div class="compare-box"><table class="compare"><thead><tr><th scope="col"></th><th scope="col" class="us">New Image</th><th scope="col">Typical contractor</th></tr></thead><tbody>{rows}</tbody></table></div>'
+
+
+def faq_html(faqs):
+    return '<div class="faq">' + "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in faqs) + "</div>"
+
+
+def reviews_html():
+    if not C["reviews"]: return ""
+    cards = "".join(f'<figure class="review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“{E(r["text"])}”</blockquote><figcaption>{E(r["name"])}{(" · " + E(r["area"])) if r.get("area") else ""}</figcaption></figure>' for r in C["reviews"])
+    return f'<section class="stone" id="reviews"><div class="wrap"><div class="sec-head"><div><span class="label">Reviews</span><h2 class="serif">What homeowners say</h2></div></div><div class="reviews">{cards}</div></div></section>'
+
+
+def projects_html():
+    if not C["projects"]: return ""
+    cards = "".join(f'<figure class="project" style="margin:0"><img src="{p["photo"]}" alt="{E(p["title"])}" loading="lazy" width="1200" height="900"><figcaption><span class="tag">{E(p.get("tag", "Design & Build"))}</span><h3 class="serif">{E(p["title"])}</h3></figcaption></figure>' for p in C["projects"])
+    return f'<section id="projects"><div class="wrap"><div class="sec-head"><div><span class="label">Our work</span><h2 class="serif">Recent projects</h2></div><p>Real jobs, real yards. Every project designed, permitted and built by New Image.</p></div><div class="projects">{cards}</div></div></section>'
+
+
+def hero_media():
+    if C["hero_video"]:
+        poster = f' poster="{C["hero_image"]}"' if C["hero_image"] else ""
+        return f'<video class="bg" autoplay muted loop playsinline preload="metadata"{poster} aria-hidden="true"><source src="{C["hero_video"]}" type="video/mp4"></video>'
+    if C["hero_image"]:
+        return f'<img class="bg kb" src="{C["hero_image"]}" alt="" fetchpriority="high">'
+    return ""
 
 
 def home():
-    hero_img = f'<img class="bg" src="{C["hero_image"]}" alt="" fetchpriority="high">' if C["hero_image"] else ""
-    body = f"""<section class="hero">{hero_img}<div class="wrap">
-<p class="eb" style="color:#C9CED6">Design &nbsp;|&nbsp; Build &nbsp;|&nbsp; Elevate</p>
-<h1 class="hd">Outdoor living in Dallas &amp; Highland Park.<br><span class="accent">Designed. Built. Done.</span></h1>
-<p class="lead">Turnkey, white-glove outdoor living for homeowners who want it done right the first time. Covered patios, pergolas, outdoor kitchens and fireplaces. One team. One point of contact. From first sketch to final walkthrough.</p>
-<div class="cta-row"><a class="btn" href="/contact/">Book a design consult</a><a class="btn ghost" href="/services/">See services</a></div>
+    proof = ['<span><strong>Turnkey</strong> design, permits and build</span>', '<span><strong>One</strong> project manager start to finish</span>', '<span><strong>Roofing roots</strong>: covers tied in right</span>']
+    body = f"""<section class="hero">{hero_media()}<div class="wrap">
+<span class="label">Design · Build · Elevate</span>
+<h1 class="serif">Luxury outdoor living for Highland Park &amp; Dallas homes.</h1>
+<p class="lead">We design and build covered patios, outdoor kitchens, pergolas and fireplaces for homeowners who want it done right, once. White-glove and turnkey, from first sketch to final walkthrough.</p>
+<div class="cta-row"><a class="btn white" href="/contact/">Schedule a design consultation</a>{f'<a class="btn clear" href="{tel()}">Call {E(C["phone"])}</a>' if C['phone'] else ''}</div>
+<div class="hero-proof">{''.join(proof)}</div>
 </div></section>
-<section class="light"><div class="wrap grid">
-<div class="pillar"><h2 class="hd">Design</h2><p>You see the finished space before we break ground. Layout, materials and budget settled up front. No guessing.</p></div>
-<div class="pillar"><h2 class="hd">Build</h2><p>Our crews, our schedule, our responsibility. Permits, trades and inspections run through us, not you.</p></div>
-<div class="pillar"><h2 class="hd">Elevate</h2><p>A backyard that works like another room of the house. Built to be used every week, not looked at once a year.</p></div>
+{reviews_html()}
+<section><div class="wrap split">
+<div><span class="label">Dallas outdoor living</span><h2 class="serif">We design everything past the back door.</h2></div>
+<div><p class="lead">A great backyard should feel like it was built with the house. We plan the whole space first (structure, kitchen, fire, stone, light) and then our own team builds it.</p>
+<p>No juggling subcontractors. No surprise change orders. You make the decisions; we handle permits, trades, inspections and cleanup. That's what white-glove means here.</p>
+<div class="cta-row" style="margin-top:28px"><a class="btn line" href="/services/">Our services</a></div></div>
 </div></section>
-<section id="services"><div class="wrap">
-<div class="sec-head"><div><p class="eb">Services</p><h2 class="hd">Everything outside.<br>One contract.</h2></div><p>Pick one piece or the whole yard. Either way you deal with one company from start to finish.</p></div>
-{service_cards()}
+<section class="stone" id="services"><div class="wrap">
+<div class="sec-head"><div><span class="label">Services</span><h2 class="serif">Everything outside.<br>One contract.</h2></div><p>Pick one piece or the whole yard. Either way you deal with one company from start to finish.</p></div>
+{tiles()}
 </div></section>
-<section class="band" id="turnkey"><div class="wrap split">
-<div><p class="eb" style="color:#C9CED6">White-glove, turnkey</p><h2 class="hd">You make decisions. We handle the rest.</h2><p class="lead" style="color:#D6DEEE;margin-top:22px">Turnkey means you hand us the backyard and get it back finished. Here is what that covers.</p></div>
-{checks(PROMISES)}
+{projects_html()}
+<section id="why"><div class="wrap">
+<div class="sec-head"><div><span class="label">Why New Image</span><h2 class="serif">The difference is in who's accountable.</h2></div><p>Most outdoor projects go sideways in the handoffs between trades. We remove the handoffs.</p></div>
+{compare_html()}
 </div></section>
-<section id="areas"><div class="wrap split">
-<div><p class="eb">Where we build</p><h2 class="hd">Highland Park, University Park and Dallas.</h2></div>
-<div><p class="lead">We focus on the Park Cities and the Dallas neighborhoods around them, where homes and expectations are built to a higher standard.</p>
-<ul class="areas">{''.join(f'<li><a href="/{a["slug"]}/">{E(a["name"])}</a></li>' for a in AREAS)}{''.join(f'<li><span>{E(n)}</span></li>' for n in OTHER_AREAS)}</ul></div>
-</div></section>
-<section class="light" id="process"><div class="wrap">
-<p class="eb">Process</p><h2 class="hd" style="margin-bottom:48px">Four steps. No surprises.</h2>
+<section class="stone" id="process"><div class="wrap">
+<span class="label">Process</span><h2 class="serif" style="margin-bottom:56px">Four steps. No surprises.</h2>
 {steps_html()}
 </div></section>
+<section id="areas"><div class="wrap split">
+<div><span class="label">Areas we serve</span><h2 class="serif">Highland Park, University Park, Preston Hollow &amp; Dallas.</h2></div>
+<div><p class="lead">We focus on the Park Cities and the Dallas neighborhoods around them, where homes and expectations are built to a higher standard.</p>
+<ul class="areas" style="margin-top:24px">{''.join(f'<li><a href="/{a["slug"]}/">{E(a["name"])}</a></li>' for a in AREAS)}{''.join(f'<li><span>{E(n)}</span></li>' for n in OTHER_AREAS)}</ul></div>
+</div></section>
+<section class="stone"><div class="wrap split">
+<div><span class="label">Questions</span><h2 class="serif">Straight answers.</h2></div>
+{faq_html(HOME_FAQS)}
+</div></section>
 {cta_band()}"""
-    return page("/", "Outdoor Living Builder in Dallas & Highland Park, TX | New Image Outdoor Living",
-                "Turnkey outdoor living design and construction in Dallas, Highland Park and University Park. Covered patios, pergolas, outdoor kitchens, fireplaces and hardscape. One team, start to finish.",
-                body, "/")
+    return page("/", "Luxury Outdoor Living in Highland Park & Dallas, TX | New Image",
+                "Turnkey luxury outdoor living in Highland Park, University Park, Preston Hollow and Dallas. Covered patios, outdoor kitchens, pergolas and fireplaces, designed and built by one team.",
+                body, "/", (faq_schema(HOME_FAQS),))
 
 
 def services_index():
-    body = f"""<section class="page-hero"><div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Services</nav>
-<p class="eb">Services</p><h1 class="hd">Outdoor living services in Dallas and the Park Cities</h1>
-<p class="lead">Every service below can be one project or part of a whole backyard. Either way, it's designed, permitted, built and finished by one team.</p>
-</div></section>
-<section><div class="wrap">{service_cards()}</div></section>
-{cta_band()}"""
-    return page("/services/", "Outdoor Living Services in Dallas & Highland Park | New Image Outdoor Living",
-                "Covered patios, pergolas, outdoor kitchens, fireplaces, hardscape and outdoor lighting, designed and built turnkey in Dallas, Highland Park and University Park, TX.",
+    body = page_hero([("Home", "/"), ("Services", "")], "Services", "Outdoor living services in Dallas &amp; the Park Cities",
+                     "Every service below can be one project or part of a whole backyard. Either way, it's designed, permitted, built and finished by one team.")
+    body += f'<section><div class="wrap">{tiles()}</div></section>{cta_band()}'
+    return page("/services/", "Outdoor Living Services in Highland Park & Dallas | New Image",
+                "Covered patios, pergolas, outdoor kitchens, fireplaces, hardscape and lighting, designed and built turnkey in Highland Park, University Park, Preston Hollow and Dallas.",
                 body, "/services/", (crumbs_schema([("Home", "/"), ("Services", "/services/")]),))
 
 
 def service_page(s):
     path = f"/services/{s['slug']}/"
     others = "".join(f'<li><a href="/services/{o["slug"]}/">{E(o["title"])}</a></li>' for o in SERVICES if o is not s)
-    body = f"""<section class="page-hero"><div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services/">Services</a> / {E(s['title'])}</nav>
-<p class="eb">Dallas · Highland Park · University Park</p><h1 class="hd">{E(s['title'])} in Dallas &amp; Highland Park</h1>
-<p class="lead">{E(s['intro'])}</p>
-<div class="cta-row"><a class="btn" href="/contact/" style="background:#fff;color:#002779;border-color:#fff">Book a design consult</a></div>
+    area_links = ", ".join(f'<a href="/{a["slug"]}/">{E(a["name"])}</a>' for a in AREAS[:-1])
+    body = page_hero([("Home", "/"), ("Services", "/services/"), (s["title"], "")], "Highland Park · University Park · Dallas",
+                     f"{E(s['title'])} in Highland Park &amp; Dallas", s["intro"])
+    body += f"""<section><div class="wrap split">
+<div class="prose"><h2 class="serif">What's included</h2><p>Every {E(s['title'].lower())} project is turnkey: design, permits, construction and cleanup, managed by one project manager.</p>
+<h2 class="serif">Why New Image</h2><p>{E(s['why'])}</p>
+<h2 class="serif">Where we build</h2><p>We build {E(s['title'].lower())} throughout {area_links} and Dallas, and we handle permits with each city's building department.</p></div>
+<div>{checks([(E(x), '') for x in s['includes']])}</div>
 </div></section>
-<section><div class="wrap split">
-<div class="prose"><h2 class="hd">What's included</h2><p>Every {E(s['title'].lower())} project is turnkey: design, permits, construction and cleanup, managed by one project manager.</p>
-<h2 class="hd">Why New Image</h2><p>{E(s['why'])}</p>
-<h2 class="hd">Serving the Park Cities</h2><p>We build {E(s['title'].lower())} throughout <a href="/highland-park/">Highland Park</a>, <a href="/university-park/">University Park</a> and Dallas, and we handle permits with each city's building department.</p></div>
-<div>{checks([(x, '') for x in s['includes']])}</div>
-</div></section>
-<section class="light"><div class="wrap"><p class="eb">Process</p><h2 class="hd" style="margin-bottom:48px">Four steps. No surprises.</h2>{steps_html()}</div></section>
-<section><div class="wrap"><p class="eb">Related services</p><ul class="areas">{others}</ul></div></section>
+<section class="stone"><div class="wrap"><span class="label">Process</span><h2 class="serif" style="margin-bottom:56px">Four steps. No surprises.</h2>{steps_html()}</div></section>
+<section><div class="wrap"><span class="label">Related services</span><ul class="areas">{others}</ul></div></section>
 {cta_band()}"""
     svc = {"@context": "https://schema.org", "@type": "Service", "name": f"{s['title']} design and construction",
            "serviceType": s["kw"], "provider": {"@id": url("/#business")}, "url": url(path), "description": s["intro"],
-           "areaServed": [{"@type": "City", "name": n} for n in ("Highland Park, TX", "University Park, TX", "Dallas, TX")]}
-    return page(path, f"{s['kw']} in Dallas & Highland Park, TX | New Image",
-                f"{s['short']} Turnkey design and build in Dallas, Highland Park and University Park. Book a design consult.",
+           "areaServed": [{"@type": "Place", "name": a["full"]} for a in AREAS]}
+    return page(path, f"{s['kw']} in Highland Park & Dallas, TX | New Image",
+                f"{s['short']} Turnkey design and build in Highland Park, University Park, Preston Hollow and Dallas. Schedule a design consultation.",
                 body, "/services/", (svc, crumbs_schema([("Home", "/"), ("Services", "/services/"), (s["title"], path)])))
 
 
 def area_page(a):
     path = f"/{a['slug']}/"
-    sections = "".join(f"<h2 class=\"hd\">{E(h)}</h2><p>{E(p)}</p>" for h, p in a["body"])
-    svc_links = "".join(f'<li><a href="/services/{s["slug"]}/">{E(s["title"])} in {E(a["name"])}</a></li>' for s in SERVICES)
-    faqs = "".join(f"<details><summary>{E(q)}</summary><p>{E(ans)}</p></details>" for q, ans in a["faqs"])
-    body = f"""<section class="page-hero"><div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/service-areas/">Service areas</a> / {E(a['name'])}</nav>
-<p class="eb">{E(a['full'])} · {E(a['zips'])}</p><h1 class="hd">Outdoor living builder in {E(a['full'])}</h1>
-<p class="lead">{E(a['intro'])}</p>
-<div class="cta-row"><a class="btn" href="/contact/" style="background:#fff;color:#002779;border-color:#fff">Book a design consult</a>{f'<a class="btn ghost" href="{tel()}">Call {E(C["phone"])}</a>' if C['phone'] else ''}</div>
+    sections = "".join(f'<h2 class="serif">{E(h)}</h2><p>{E(p)}</p>' for h, p in a["body"])
+    body = page_hero([("Home", "/"), ("Areas we serve", "/service-areas/"), (a["name"], "")], f"{a['full']} · {a['zips']}",
+                     f"Outdoor living builder in {E(a['full'])}", a["intro"])
+    body += f"""<section><div class="wrap split"><div class="prose">{sections}</div>
+<div><span class="label">What we build in {E(a['name'])}</span>{checks([(f'<a href="/services/{s["slug"]}/">{E(s["title"])}</a>', s["short"]) for s in SERVICES])}</div>
 </div></section>
-<section><div class="wrap split"><div class="prose">{sections}</div>
-<div><p class="eb">What we build in {E(a['name'])}</p><ul class="checks">{''.join(f'<li>{CHECK}<div><strong><a href="/services/{s["slug"]}/" style="color:#fff">{E(s["title"])}</a></strong><span>{E(s["short"])}</span></div></li>' for s in SERVICES)}</ul></div>
-</div></section>
-<section class="band"><div class="wrap split"><div><p class="eb" style="color:#C9CED6">White-glove, turnkey</p><h2 class="hd">You make decisions. We handle the rest.</h2></div>{checks(PROMISES)}</div></section>
-<section><div class="wrap split"><div><p class="eb">Questions</p><h2 class="hd">{E(a['name'])} FAQ</h2></div><div class="faq">{faqs}</div></div></section>
+<section class="stone"><div class="wrap"><div class="sec-head"><div><span class="label">Why New Image</span><h2 class="serif">One team. Fully accountable.</h2></div></div>{compare_html()}</div></section>
+<section><div class="wrap split"><div><span class="label">Questions</span><h2 class="serif">{E(a['name'])} FAQ</h2></div>{faq_html(a['faqs'])}</div></section>
 {cta_band(f"Planning a backyard in {a['name']}? Let's walk it.")}"""
     return page(path, f"Outdoor Living Builder in {a['full']} | Patios, Kitchens, Pergolas",
-                f"Turnkey outdoor living in {a['full']}: covered patios, pergolas, outdoor kitchens, fireplaces and hardscape. Designed to match your home. Permits handled. One team, start to finish.",
-                body, path, (faq_schema(a["faqs"]), crumbs_schema([("Home", "/"), ("Service areas", "/service-areas/"), (a["name"], path)])))
+                f"Turnkey luxury outdoor living in {a['full']}: covered patios, pergolas, outdoor kitchens, fireplaces and hardscape. Designed to match your home. Permits handled. One team, start to finish.",
+                body, path if a["slug"] == "highland-park" else "", (faq_schema(a["faqs"]), crumbs_schema([("Home", "/"), ("Areas we serve", "/service-areas/"), (a["name"], path)])))
 
 
 def areas_index():
-    body = f"""<section class="page-hero"><div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Service areas</nav>
-<p class="eb">Service areas</p><h1 class="hd">Where we build</h1>
-<p class="lead">We focus on Highland Park, University Park and the Dallas neighborhoods around them.</p>
-</div></section>
-<section><div class="wrap"><div class="cards">{''.join(f'<a class="card" href="/{a["slug"]}/"><span class="num">{E(a["zips"])}</span><h3 class="hd">{E(a["full"])}</h3><p>{E(a["intro"])}</p><span class="more">{E(a["name"])} outdoor living →</span></a>' for a in AREAS)}</div>
-<p class="eb" style="margin-top:56px">Also serving</p><ul class="areas">{''.join(f'<li><span>{E(n)}</span></li>' for n in OTHER_AREAS)}</ul></div></section>
-{cta_band()}"""
-    return page("/service-areas/", "Service Areas: Highland Park, University Park & Dallas | New Image Outdoor Living",
+    cards = "".join(f'<a class="tile" href="/{a["slug"]}/"><div class="tx"><span class="label" style="margin:0">{E(a["zips"])}</span><h3 class="serif">{E(a["full"])}</h3><p>{E(a["intro"])}</p><span class="more">{E(a["name"])} outdoor living →</span></div></a>' for a in AREAS)
+    body = page_hero([("Home", "/"), ("Areas we serve", "")], "Areas we serve", "Where we build",
+                     "We focus on Highland Park, University Park, Preston Hollow and the Dallas neighborhoods around them.")
+    body += f'<section><div class="wrap"><div class="tiles">{cards}</div><span class="label" style="margin-top:64px">Also serving</span><ul class="areas">{"".join(f"<li><span>{E(n)}</span></li>" for n in OTHER_AREAS)}</ul></div></section>{cta_band()}'
+    return page("/service-areas/", "Areas We Serve: Highland Park, University Park, Preston Hollow & Dallas | New Image",
                 "New Image Outdoor Living builds covered patios, pergolas, outdoor kitchens and fireplaces in Highland Park, University Park, Preston Hollow and across Dallas.",
-                body, "", (crumbs_schema([("Home", "/"), ("Service areas", "/service-areas/")]),))
+                body, "/service-areas/", (crumbs_schema([("Home", "/"), ("Areas we serve", "/service-areas/")]),))
 
 
 def contact():
@@ -349,38 +431,37 @@ def contact():
 <label>Name<input type="text" name="name" autocomplete="name" required></label>
 <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
 <label class="full">Email<input type="email" name="email" autocomplete="email"></label>
-<label class="full">Neighborhood<select name="neighborhood"><option>Highland Park</option><option>University Park</option>{''.join(f'<option>{E(n)}</option>' for n in OTHER_AREAS)}<option>Other</option></select></label>
+<label class="full">Neighborhood<select name="neighborhood">{''.join(f'<option>{E(a["name"])}</option>' for a in AREAS)}{''.join(f'<option>{E(n)}</option>' for n in OTHER_AREAS)}<option>Other</option></select></label>
 <label class="full">What do you want built?<textarea name="project" rows="5"></textarea></label>
-<button class="btn" type="submit">Book a design consult</button>
+<button class="btn" type="submit">Schedule my design consultation</button>
+<p class="note">We reply the same business day. Prefer to talk? {phone_link('')}</p>
 </form>"""
     else:
-        form = '<div class="contact-form"><p class="full" style="margin:0;color:#C9CED6">Online booking is being set up. Call or email us directly in the meantime.</p></div>'
+        form = '<div class="contact-form"><p class="full" style="margin:0">Call or email us directly.</p></div>'
     info = []
-    if C["phone"]: info.append(f'<a href="{tel()}">{E(C["phone"])}</a>')
+    if C["phone"]: info.append(phone_link(""))
     if C["email"]: info.append(f'<a href="mailto:{E(C["email"])}">{E(C["email"])}</a>')
     if C["hours"]: info.append(E(C["hours"]))
-    info.append("Serving Highland Park, University Park and Dallas")
-    body = f"""<section class="page-hero"><div class="wrap">
-<p class="eb">Contact</p><h1 class="hd">Book a design consult</h1>
-<p class="lead">Tell us what you want. We'll walk the yard, give you straight answers on scope, timeline and budget, and tell you exactly what it takes.</p>
-</div></section>
-<section><div class="wrap split" style="align-items:flex-start">
-<div><h2 class="hd" style="font-size:28px">Talk to us directly</h2><p class="contact-info">{'<br>'.join(info)}</p></div>
+    info.append("Serving Highland Park, University Park, Preston Hollow and Dallas")
+    body = page_hero([("Home", "/"), ("Contact", "")], "Contact", "Schedule a design consultation",
+                     "Tell us what you want. We'll walk the yard, give you straight answers on scope, timeline and budget, and tell you exactly what it takes.", ctas=False)
+    body += f"""<section><div class="wrap split">
+<div><h2 class="serif" style="font-size:40px">Talk to us directly</h2><p class="contact-info">{'<br>'.join(info)}</p></div>
 {form}
 </div></section>"""
-    return page("/contact/", "Contact | Book an Outdoor Living Design Consult in Dallas | New Image",
-                "Book a design consult with New Image Outdoor Living. Covered patios, pergolas, outdoor kitchens and fireplaces in Highland Park, University Park and Dallas.",
+    return page("/contact/", "Schedule a Design Consultation | New Image Outdoor Living, Dallas",
+                "Schedule a design consultation with New Image Outdoor Living. Covered patios, pergolas, outdoor kitchens and fireplaces in Highland Park, University Park, Preston Hollow and Dallas.",
                 body, "/contact/")
 
 
 def thanks():
-    body = '<section class="page-hero"><div class="wrap"><p class="eb">Got it</p><h1 class="hd">Thanks. We\'ll be in touch.</h1><p class="lead">Your request is in. Expect a call from us to set up your consult.</p><div class="cta-row"><a class="btn ghost" href="/">Back to home</a></div></div></section>'
-    return page("/thanks/", "Thanks | New Image Outdoor Living", "Thanks for contacting New Image Outdoor Living.", body).replace('content="index, follow, max-image-preview:large"', 'content="noindex"')
+    body = page_hero([("Home", "/"), ("Thanks", "")], "Got it", "Thanks. We'll be in touch.", "Your request is in. Expect a call from us to set up your design consultation.", ctas=False)
+    return page("/thanks/", "Thanks | New Image Outdoor Living", "Thanks for contacting New Image Outdoor Living.", body, noindex=True)
 
 
 def notfound():
-    body = '<section class="page-hero"><div class="wrap"><p class="eb">404</p><h1 class="hd">That page isn\'t here.</h1><div class="cta-row"><a class="btn" href="/">Go home</a><a class="btn ghost" href="/services/">See services</a></div></div></section>'
-    return page("/404.html", "Page not found | New Image Outdoor Living", "Page not found.", body).replace('content="index, follow, max-image-preview:large"', 'content="noindex"')
+    body = page_hero([("Home", "/"), ("Not found", "")], "404", "That page isn't here.", "Try the services page, or call us.")
+    return page("/404.html", "Page not found | New Image Outdoor Living", "Page not found.", body, noindex=True)
 
 
 def write(rel, text):
@@ -391,6 +472,10 @@ def write(rel, text):
 
 
 def main():
+    global LOGO_W
+    from PIL import Image
+    w, h = Image.open(os.path.join(HERE, "assets", "logo.png")).size
+    LOGO_W = round(w * 160 / h)
     if os.path.isdir(DIST): shutil.rmtree(DIST)
     shutil.copytree(os.path.join(HERE, "assets"), os.path.join(DIST, "assets"))
     pages = {"/": home(), "/services/": services_index(), "/service-areas/": areas_index(), "/contact/": contact(), "/thanks/": thanks()}
@@ -398,7 +483,7 @@ def main():
     for a in AREAS: pages[f"/{a['slug']}/"] = area_page(a)
     for k, v in pages.items(): write(k, v)
     write("/404.html", notfound())
-    prio = {"/": "1.0", "/highland-park/": "0.9", "/university-park/": "0.9"}
+    prio = {"/": "1.0", "/highland-park/": "0.9", "/university-park/": "0.9", "/preston-hollow/": "0.9"}
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for k in pages:
         if k == "/thanks/": continue
@@ -408,10 +493,11 @@ def main():
     write("/robots.txt", f"User-agent: *\nAllow: /\nDisallow: /thanks/\nSitemap: {url('/sitemap.xml')}\n")
     write("/.nojekyll", "")
     if C["custom_domain"]: write("/CNAME", C["custom_domain"] + "\n")
-    missing = [k for k in ("phone", "email", "zip", "hours") if not C[k]]
     print(f"Built {len(pages) + 1} pages into {os.path.normpath(DIST)}")
+    missing = [k for k in ("hero_image", "hero_video", "reviews", "projects", "hours") if not C[k]]
     if missing: print("Not set yet (left off the site):", ", ".join(missing))
 
 
+LOGO_W = 487
 if __name__ == "__main__":
     main()
