@@ -7,8 +7,8 @@ Any CONFIG value left empty is simply left off the site (no placeholders go live
 import html, json, os, shutil, datetime
 
 CONFIG = {
-    "site_url": "https://newimagedfw.github.io",   # change to https://www.yourdomain.com once the domain points here
-    "custom_domain": "",          # e.g. "www.yourdomain.com" -> writes a CNAME file for GitHub Pages
+    "site_url": "https://www.newimagedfw.com",
+    "custom_domain": "www.newimagedfw.com",   # writes the CNAME file for GitHub Pages
     "name": "New Image Outdoor Living",
     "legal_name": "New Image Roofing and Outdoor Living",
     "phone": "(469) 952-9426",                # e.g. "(214) 555-0123"
@@ -399,20 +399,41 @@ def services_index():
                 body, "/services/", (crumbs_schema([("Home", "/"), ("Services", "/services/")]),))
 
 
+SERVICE_TAGS = {"hardscape": "Hardscape", "lighting-and-audio": "Lighting", "decks": "Decks", "fences": "Fences"}
+AREA_PHOTOS = {"highland-park": "/assets/photos/terrace-lighting.jpg", "university-park": "/assets/photos/pool-turf-after.jpg",
+               "preston-hollow": "/assets/photos/composite-deck-after.jpg", "dallas": "/assets/photos/cedar-deck-after.jpg"}
+
+
+def photo_band(src, alt):
+    if not src:
+        return ""
+    return f'<section class="photo-band"><img class="kb" src="{src}" alt="{E(alt)}" loading="lazy" width="1800" height="1350"></section>'
+
+
+def work_strip(tag=None, exclude=None, label="Recent work", title="Built by our crews."):
+    picks = [p for p in C["projects"] if (not tag or tag in p.get("tag", "")) and p["photo"] != exclude]
+    if len(picks) < 3:
+        picks += [p for p in C["projects"] if p not in picks and p["photo"] != exclude]
+    cards = "".join(f'<figure class="w"><img src="{p["photo"]}" alt="{E(p["title"])} by New Image Outdoor Living" loading="lazy" width="1200" height="900"><figcaption><span class="label">{E(p["tag"])}</span>{E(p["title"])}</figcaption></figure>' for p in picks[:3])
+    return f'<section class="stone"><div class="wrap"><div class="sec-head"><div><span class="label">{E(label)}</span><h2 class="serif">{E(title)}</h2></div><p><a class="more" href="/#projects">See all projects →</a></p></div><div class="work">{cards}</div></div></section>'
+
+
 def service_page(s):
     path = f"/services/{s['slug']}/"
     others = "".join(f'<li><a href="/services/{o["slug"]}/">{E(o["title"])}</a></li>' for o in SERVICES if o is not s)
     area_links = ", ".join(f'<a href="/{a["slug"]}/">{E(a["name"])}</a>' for a in AREAS[:-1])
     body = page_hero([("Home", "/"), ("Services", "/services/"), (s["title"], "")], "Highland Park · University Park · Dallas",
                      f"{E(s['title'])} in Highland Park &amp; Dallas", s["intro"])
+    body += photo_band(s.get("photo"), f"{s['title']} by New Image Outdoor Living")
     body += f"""<section><div class="wrap split">
 <div class="prose"><h2 class="serif">What's included</h2><p>Every {E(s['title'].lower())} project is turnkey: design, permits, construction and cleanup, managed by one project manager.</p>
 <h2 class="serif">Why New Image</h2><p>{E(s['why'])}</p>
 <h2 class="serif">Where we build</h2><p>We build {E(s['title'].lower())} throughout {area_links} and Dallas, and we handle permits with each city's building department.</p></div>
 <div>{checks([(E(x), '') for x in s['includes']])}</div>
 </div></section>
-<section class="stone"><div class="wrap"><span class="label">Process</span><h2 class="serif" style="margin-bottom:56px">Four steps. No surprises.</h2>{steps_html()}</div></section>
-<section><div class="wrap"><span class="label">Related services</span><ul class="areas">{others}</ul></div></section>
+{work_strip(SERVICE_TAGS.get(s['slug']), s.get('photo'))}
+<section><div class="wrap"><span class="label">Process</span><h2 class="serif" style="margin-bottom:56px">Four steps. No surprises.</h2>{steps_html()}</div></section>
+<section class="stone"><div class="wrap"><span class="label">Related services</span><ul class="areas">{others}</ul></div></section>
 {cta_band()}"""
     svc = {"@context": "https://schema.org", "@type": "Service", "name": f"{s['title']} design and construction",
            "serviceType": s["kw"], "provider": {"@id": url("/#business")}, "url": url(path), "description": s["intro"],
@@ -427,11 +448,13 @@ def area_page(a):
     sections = "".join(f'<h2 class="serif">{E(h)}</h2><p>{E(p)}</p>' for h, p in a["body"])
     body = page_hero([("Home", "/"), ("Areas we serve", "/service-areas/"), (a["name"], "")], f"{a['full']} · {a['zips']}",
                      f"Outdoor living builder in {E(a['full'])}", a["intro"])
+    body += photo_band(AREA_PHOTOS.get(a["slug"]), "Outdoor living project by New Image Outdoor Living")
     body += f"""<section><div class="wrap split"><div class="prose">{sections}</div>
 <div><span class="label">What we build in {E(a['name'])}</span>{checks([(f'<a href="/services/{s["slug"]}/">{E(s["title"])}</a>', s["short"]) for s in SERVICES])}</div>
 </div></section>
-<section class="stone"><div class="wrap"><div class="sec-head"><div><span class="label">Why New Image</span><h2 class="serif">One team. Fully accountable.</h2></div></div>{compare_html()}</div></section>
-<section><div class="wrap split"><div><span class="label">Questions</span><h2 class="serif">{E(a['name'])} FAQ</h2></div>{faq_html(a['faqs'])}</div></section>
+{work_strip(exclude=AREA_PHOTOS.get(a["slug"]))}
+<section><div class="wrap"><div class="sec-head"><div><span class="label">Why New Image</span><h2 class="serif">One team. Fully accountable.</h2></div></div>{compare_html()}</div></section>
+<section class="stone"><div class="wrap split"><div><span class="label">Questions</span><h2 class="serif">{E(a['name'])} FAQ</h2></div>{faq_html(a['faqs'])}</div></section>
 {cta_band(f"Planning a backyard in {a['name']}? Let's walk it.")}"""
     return page(path, f"Outdoor Living Builder in {a['full']} | Patios, Kitchens, Pergolas",
                 f"Turnkey luxury outdoor living in {a['full']}: covered patios, pergolas, outdoor kitchens, fireplaces and hardscape. Designed to match your home. Permits handled. One team, start to finish.",
@@ -439,7 +462,7 @@ def area_page(a):
 
 
 def areas_index():
-    cards = "".join(f'<a class="tile" href="/{a["slug"]}/"><div class="tx"><span class="label" style="margin:0">{E(a["zips"])}</span><h3 class="serif">{E(a["full"])}</h3><p>{E(a["intro"])}</p><span class="more">{E(a["name"])} outdoor living →</span></div></a>' for a in AREAS)
+    cards = "".join(f'<a class="tile" href="/{a["slug"]}/"><div class="ph"><img src="{AREA_PHOTOS[a["slug"]]}" alt="New Image project" loading="lazy"></div><div class="tx"><span class="label" style="margin:0">{E(a["zips"])}</span><h3 class="serif">{E(a["full"])}</h3><p>{E(a["intro"])}</p><span class="more">{E(a["name"])} outdoor living →</span></div></a>' for a in AREAS)
     body = page_hero([("Home", "/"), ("Areas we serve", "")], "Areas we serve", "Where we build",
                      "We focus on Highland Park, University Park, Preston Hollow and the Dallas neighborhoods around them.")
     body += f'<section><div class="wrap"><div class="tiles">{cards}</div><span class="label" style="margin-top:64px">Also serving</span><ul class="areas">{"".join(f"<li><span>{E(n)}</span></li>" for n in OTHER_AREAS)}</ul></div></section>{cta_band()}'
