@@ -17,8 +17,8 @@ CONFIG = {
     "hours": "",                  # e.g. "Mon–Sat 7am–6pm"
     "license_line": "",           # e.g. "Fully insured. TX registration #..."
     "social": [],                 # e.g. ["https://www.facebook.com/...", "https://www.instagram.com/..."]
-    "hero_image": "/assets/photos/hero-poster.jpg",             # e.g. "/assets/photos/hero.jpg" (also the video's poster frame)
-    "hero_video": "/assets/video/hero.mp4",             # e.g. "/assets/video/hero.mp4": muted, looping jobsite/drone clip, under ~8 MB
+    "hero_image": "/assets/photos/terrace-lighting.jpg",             # e.g. "/assets/photos/hero.jpg" (also the video's poster frame)
+    "hero_video": "",             # e.g. "/assets/video/hero.mp4": muted, looping jobsite/drone clip, under ~8 MB
     "reviews": [],                # real reviews only, e.g. [{"name": "Sarah M.", "area": "Highland Park", "text": "..."}]
     "projects": [
         {"title": "Terraced stone walls, step lighting and putting green", "photo": "/assets/photos/terrace-lighting.jpg", "tag": "Hardscape · Lighting · Turf"},
@@ -246,7 +246,7 @@ def page(path, title, desc, body, current="", schema=(), noindex=False):
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Inter:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 {schemas}
 </head>
@@ -254,17 +254,18 @@ def page(path, title, desc, body, current="", schema=(), noindex=False):
 <a href="#main" class="label" style="position:absolute;left:-9999px" onfocus="this.style.left='8px'">Skip to content</a>
 {top}
 <header class="site-header"><div class="wrap">
-<a class="logo" href="/" aria-label="{E(C['name'])} home"><img src="/assets/logo.png" alt="{E(C['name'])}" width="{LOGO_W}" height="160"></a>
+<a class="logo" href="/" aria-label="{E(C['name'])} home"><span class="wm"><img class="wm-mark" src="/assets/mark-ink.png" alt="" width="34" height="35"><span class="wm-name">New Image</span><span class="wm-sub">Outdoor Living</span></span></a>
 <nav class="nav" id="nav" aria-label="Main">{navhtml}</nav>
 <div class="head-cta">{phone_link()}<a class="btn" href="/contact/">Schedule a consult</a>
 <button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button></div>
 </div></header>
+<script>(function(){{var h=document.querySelector(".site-header");function f(){{h.classList.toggle("scrolled",window.scrollY>40)}}f();addEventListener("scroll",f,{{passive:true}})}})()</script>
 <main id="main">
 {body}
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
-<div><img class="logo" src="/assets/logo-reversed.png" alt="{E(C['name'])}" width="{LOGO_W // 2}" height="80" loading="lazy"><p>Turnkey luxury outdoor living for Highland Park, University Park, Preston Hollow and Dallas. Design | Build | Elevate.</p></div>
+<div><a class="logo" href="/" aria-label="New Image Outdoor Living home"><span class="wm"><img class="wm-mark" src="/assets/mark-white.png" alt="" width="34" height="35"><span class="wm-name">New Image</span><span class="wm-sub">Outdoor Living</span></span></a><p>Turnkey luxury outdoor living for Highland Park, University Park, Preston Hollow and Dallas. Design | Build | Elevate.</p></div>
 <div><h2>Services</h2><ul>{''.join(f'<li><a href="/services/{s["slug"]}/">{E(s["title"])}</a></li>' for s in SERVICES)}</ul></div>
 <div><h2>Areas we serve</h2><ul>{''.join(f'<li><a href="/{a["slug"]}/">{E(a["name"])}</a></li>' for a in AREAS)}</ul></div>
 <div><h2>Contact</h2><ul>{''.join(contact_lines)}</ul></div>
@@ -353,7 +354,7 @@ def home():
     proof = ['<span><strong>Turnkey</strong> design, permits and build</span>', '<span><strong>One</strong> project manager start to finish</span>', '<span><strong>Roofing roots</strong>: covers tied in right</span>']
     body = f"""<section class="hero">{hero_media()}<div class="wrap">
 <span class="label">Design · Build · Elevate</span>
-<h1 class="serif">Luxury outdoor living for Highland Park &amp; Dallas homes.</h1>
+<h1 class="serif">Luxury outdoor living for Highland Park &amp; Dallas.</h1>
 <p class="lead">We design and build covered patios, outdoor kitchens, pergolas and fireplaces for homeowners who want it done right, once. White-glove and turnkey, from first sketch to final walkthrough.</p>
 <div class="cta-row"><a class="btn white" href="/contact/">Schedule a design consultation</a>{f'<a class="btn clear" href="{tel()}">Call {E(C["phone"])}</a>' if C['phone'] else ''}</div>
 <div class="hero-proof">{''.join(proof)}</div>
