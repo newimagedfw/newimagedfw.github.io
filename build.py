@@ -171,7 +171,7 @@ HOME_FAQS = [
     ("How do I get started?", "Call or book a design consultation. We walk the yard, hear what you want and give you straight answers on scope and budget."),
 ]
 
-CHECK = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#002779" stroke-width="2.2"><path d="M4 12l5 5L20 6"/></svg>'
+CHECK = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111214" stroke-width="1.6"><path d="M4 12l5 5L20 6"/></svg>'
 
 C = CONFIG
 def url(path): return C["site_url"].rstrip("/") + path
@@ -231,7 +231,7 @@ def page(path, title, desc, body, current="", schema=(), noindex=False):
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url(path)}">
 <meta name="robots" content="{robots}">
-<meta name="theme-color" content="#0F1A2E">
+<meta name="theme-color" content="#111214">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{E(C['name'])}">
 <meta property="og:title" content="{E(title)}">
@@ -246,7 +246,7 @@ def page(path, title, desc, body, current="", schema=(), noindex=False):
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 {schemas}
 </head>
@@ -290,16 +290,19 @@ def page_hero(crumbs, label, h1, lead, ctas=True):
 def cta_band(heading="Ready to make the backyard the best room in the house?"):
     return f"""<section class="band"><div class="wrap split" style="align-items:center">
 <div><span class="label">Start here</span><h2 class="serif">{E(heading)}</h2></div>
-<div><p class="lead" style="color:#D6DBE3">We walk the yard, hear what you want and give you straight answers on scope, timeline and budget.</p><div class="cta-row"><a class="btn white" href="/contact/">Schedule a design consultation</a>{f'<a class="btn clear" href="{tel()}">Call {E(C["phone"])}</a>' if C['phone'] else ''}</div></div>
+<div><p class="lead" style="color:#CFCAC1">We walk the yard, hear what you want and give you straight answers on scope, timeline and budget.</p><div class="cta-row"><a class="btn white" href="/contact/">Schedule a design consultation</a>{f'<a class="btn clear" href="{tel()}">Call {E(C["phone"])}</a>' if C['phone'] else ''}</div></div>
 </div></section>"""
 
 
 def tiles(items=None):
-    out = []
-    for i, s in enumerate(items or SERVICES):
-        img = f'<img src="{s["photo"]}" alt="{E(s["title"])} by New Image Outdoor Living" loading="lazy">' if s.get("photo") else f'<span class="n" aria-hidden="true">{i+1:02d}</span>'
-        out.append(f'<a class="tile" href="/services/{s["slug"]}/"><div class="ph">{img}</div><div class="tx"><h3 class="serif">{E(s["title"])}</h3><p>{E(s["short"])}</p><span class="more">Explore {E(s["title"].lower())} →</span></div></a>')
-    return '<div class="tiles">' + "".join(out) + "</div>"
+    out, rest = [], []
+    for s in items or SERVICES:
+        if s.get("photo"):
+            out.append(f'<a class="tile" href="/services/{s["slug"]}/"><div class="ph"><img src="{s["photo"]}" alt="{E(s["title"])} by New Image Outdoor Living" loading="lazy"></div><div class="tx"><h3 class="serif">{E(s["title"])}</h3><p>{E(s["short"])}</p><span class="more">Explore {E(s["title"].lower())}</span></div></a>')
+        else:
+            rest.append(f'<a class="svc-row" href="/services/{s["slug"]}/"><h3 class="serif">{E(s["title"])}</h3><p>{E(s["short"])}</p><span aria-hidden="true">→</span></a>')
+    more = f'<div class="svc-list">{"".join(rest)}</div>' if rest else ""
+    return '<div class="tiles">' + "".join(out) + "</div>" + more
 
 
 def checks(items):
