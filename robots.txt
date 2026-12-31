@@ -1,4 +1,4 @@
 User-agent: *
-Allow: /
-Disallow: /thanks/
+Disallow: /_src/
+
 Sitemap: https://www.newimagedfw.com/sitemap.xml

@@ -1,0 +1,457 @@
+{
+"poolside-pergola-kitchen": {
+"w": 1920,
+"h": 1440,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"pergola-dining-kitchen": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"pergola-stone-path": {
+"w": 960,
+"h": 1280,
+"sizes": [
+480,
+960
+]
+},
+"pergola-path-turf": {
+"w": 960,
+"h": 1280,
+"sizes": [
+480,
+960
+]
+},
+"pergola-beam-detail": {
+"w": 1920,
+"h": 2560,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"turf-stepping-pads-pool": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"stepping-pads-turf": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"garden-pergola-view": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"pool-yard-before": {
+"w": 1920,
+"h": 1440,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"pergola-build-posts": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"pergola-build-frame": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"walkway-forms": {
+"w": 960,
+"h": 1280,
+"sizes": [
+480,
+960
+]
+},
+"covered-patio-cedar-posts": {
+"w": 1920,
+"h": 1440,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"covered-patio-cedar-side": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"gable-patio-cover": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"gable-patio-cover-build": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"pergola-kitchen-pasture": {
+"w": 1920,
+"h": 1322,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"attached-pergola-patio": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"grill-island-limestone": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"attached-pergola-brick": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"composite-deck-pattern": {
+"w": 960,
+"h": 1280,
+"sizes": [
+480,
+960
+]
+},
+"composite-deck-stairs": {
+"w": 1920,
+"h": 1440,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"composite-deck-stone-wall": {
+"w": 1920,
+"h": 1440,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"composite-deck-rail": {
+"w": 960,
+"h": 1280,
+"sizes": [
+480,
+960
+]
+},
+"composite-deck-house": {
+"w": 1500,
+"h": 2000,
+"sizes": [
+480,
+960
+]
+},
+"composite-deck-before": {
+"w": 2000,
+"h": 1500,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"composite-deck-old-frame": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"cedar-deck": {
+"w": 2000,
+"h": 1500,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"cedar-deck-before": {
+"w": 2000,
+"h": 1500,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"limestone-terrace-lighting": {
+"w": 2000,
+"h": 1500,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"stamped-patio-white-brick": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"stamped-walk-turf": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"turf-pool-sunset": {
+"w": 2000,
+"h": 1500,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"turf-pool-before": {
+"w": 1500,
+"h": 2000,
+"sizes": [
+480,
+960
+]
+},
+"turf-pool-edge": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"turf-pool-view": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"turf-backyard": {
+"w": 1920,
+"h": 1440,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"turf-fence-line": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"turf-dog": {
+"w": 1920,
+"h": 1440,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"turf-shade-tree": {
+"w": 1920,
+"h": 1440,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"turf-flagstone": {
+"w": 1920,
+"h": 1440,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"fence-corner-cap": {
+"w": 1920,
+"h": 1440,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"fence-gate-corner": {
+"w": 1920,
+"h": 1440,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"fence-steel-posts": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"fence-stained-run": {
+"w": 1920,
+"h": 1440,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"gate-iron-insert": {
+"w": 960,
+"h": 1280,
+"sizes": [
+480,
+960
+]
+},
+"gate-star-insert": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"fence-sloped-yard": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"drive-gate": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"fence-modern-black": {
+"w": 960,
+"h": 720,
+"sizes": [
+480,
+960
+]
+},
+"christmas-roofline": {
+"w": 1920,
+"h": 1440,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"permanent-roofline": {
+"w": 1920,
+"h": 1434,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"color-roofline": {
+"w": 1920,
+"h": 1440,
+"sizes": [
+480,
+960,
+1600
+]
+},
+"holiday-walkway": {
+"w": 1920,
+"h": 1440,
+"sizes": [
+480,
+960,
+1600
+]
+}
+}
