@@ -35,7 +35,7 @@ def faq_ld(f): return {"@type":"FAQPage","mainEntity":[{"@type":"Question","name
 def video_ld(v): return {"@type":"VideoObject","name":v['title'],"description":v['summary'],"thumbnailUrl":SITE+v['poster'],"uploadDate":v['date']+"T08:00:00-06:00","contentUrl":SITE+v['video'],"duration":v['duration']}
 
 NAV=[('Projects','/past-work/'),('Reviews','/reviews/'),('Vlog','/vlog/'),('Areas','/service-areas/'),('About','/about/')]
-def logo(dark=False): return f'<a class="logo" href="/" aria-label="{NAME}, home"><img src="{BRAND["mark_dark" if dark else "mark"]}" alt="" width="46" height="46"><span><b>{BRAND["name"]}</b><i>{BRAND["sub"]}</i></span></a>'
+def logo(dark=False): return f'<a class="logo" href="/" aria-label="{NAME}, home"><img src="{BRAND["logo_dark" if dark else "logo"]}" alt="" width="{BRAND["logo_w"]}" height="{BRAND["logo_h"]}"></a>'
 def page(path,title,desc,body,ld=None,crumbs=None,index=True,og=None,overlay=False,bar=True,extra=''):
     assert path not in pages,path
     g=[BIZ if path in('/','/about/','/contact/') else {"@type":"HomeAndConstructionBusiness","@id":SITE+"/#business","name":NAME,"url":SITE+"/","telephone":TEL,"address":BIZ["address"],"image":BIZ["image"]}]

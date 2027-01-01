@@ -5,7 +5,7 @@ PHONE='(469) 952-9426'; TEL='+14699529426'
 EMAIL='caine.robbins@newimagedfw.com'
 HOURS='Monday to Friday, 8 AM to 5 PM'
 BRAND={ # Slate + sand, picked by the owner 2027-01-01. Accent (sand) goes on slate with dark text; gold is its version for light backgrounds, never small text.
- 'mark':'/assets/mark-on-light.svg','mark_dark':'/assets/mark-on-dark.svg','name':'New Image','sub':'Outdoor Living',
+ 'logo':'/assets/logo-on-light.svg','logo_dark':'/assets/logo-on-dark.svg','logo_w':1304,'logo_h':270, # files: project brand/slate-sand
  'ink':'#1f2c38','deep':'#48627a','deep2':'#3a5166','night':'#1f2c38','stone':'#f6f2ea','line':'#d6dce2','muted':'#53626f','accent':'#f0d49c','accent_dark':'#f7e3b9','gold':'#b08d57',
  'font':'Instrument Sans','font_file':'instrument-sans-latin.woff2','head':'Jost','head_file':'jost-latin.woff2',
 }
