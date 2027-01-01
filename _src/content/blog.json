@@ -338,5 +338,158 @@
    ]
   ],
   "faq": []
+ },
+ "outdoor-living-cost-dallas": {
+  "date": "2027-01-01",
+  "cat": "Cost",
+  "mins": 6,
+  "author": "New Image Outdoor Living",
+  "title": "What Outdoor Living Projects Cost in Dallas (2027)",
+  "desc": "Published price ranges for patio covers, pergolas, outdoor kitchens, decks, patios, turf and cedar fences in Dallas, with sources, and what moves the number.",
+  "h1": "What does an outdoor living project cost in Dallas?",
+  "lede": "",
+  "blocks": [
+   [
+    "p",
+    "Most contractor websites say \"call for a price.\" You still need a rough number before you call anyone. These are the ranges that national cost guides publish, several of them specific to Dallas. They are not New Image quotes. Your yard, your soil and your city decide the real number."
+   ],
+   [
+    "table",
+    [
+     [
+      "",
+      "Published range",
+      "Where it applies"
+     ],
+     [
+      "Patio cover, custom",
+      "$10,000 to $30,000 or more",
+      "Dallas (Angi)"
+     ],
+     [
+      "Pergola, basic attached wood",
+      "$28 to $35 per sq ft",
+      "Dallas (Angi)"
+     ],
+     [
+      "Outdoor kitchen, grill island",
+      "$3,000 to $10,000",
+      "National (HomeGuide)"
+     ],
+     [
+      "Outdoor kitchen, mid-size custom",
+      "$10,000 to $20,000",
+      "National (HomeGuide)"
+     ],
+     [
+      "Outdoor kitchen, large custom",
+      "$20,000 to $35,000",
+      "National (HomeGuide)"
+     ],
+     [
+      "Deck, 12 by 16 ft",
+      "$5,400 to $10,800",
+      "Dallas (Angi)"
+     ],
+     [
+      "Deck, 20 by 20 ft",
+      "$16,000 to $24,000",
+      "Dallas (Angi)"
+     ],
+     [
+      "Concrete patio",
+      "$7 to $13 per sq ft",
+      "Dallas (Angi)"
+     ],
+     [
+      "Stamped concrete",
+      "$10 to $18 per sq ft",
+      "Dallas (Angi)"
+     ],
+     [
+      "Pavers",
+      "$10 to $25 per sq ft",
+      "Dallas (Angi)"
+     ],
+     [
+      "Artificial turf",
+      "$6 to $17 per sq ft",
+      "National (HomeGuide)"
+     ],
+     [
+      "Cedar fence",
+      "$18.50 to $46.50 per linear ft",
+      "National (Angi)"
+     ]
+    ]
+   ],
+   [
+    "p",
+    "D Home magazine once priced a full Dallas outdoor remodel at three levels: $25,000 to make it work, $100,000 for everything you need, and $350,000 with no limits. The dollars have moved since, but the spread is a fair picture of how far apart two \"backyard remodels\" can be."
+   ],
+   [
+    "h2",
+    "What moves the price in North Texas"
+   ],
+   [
+    "ul",
+    [
+     "<strong>Soil.</strong> Expansive clay means bigger footings under anything with a roof, and more base under concrete and turf.",
+     "<strong>Tear-out.</strong> Angi lists concrete demolition in Dallas at $2 to $6 per square foot before anything new goes in.",
+     "<strong>Drainage.</strong> French drains and regrading run $500 to $5,000 or more in Dallas, per Angi. It is cheaper before the patio than after.",
+     "<strong>Utilities.</strong> Gas, electrical and water for a kitchen depend on the distance to the house. A kitchen on the far side of the pool costs more to feed.",
+     "<strong>Access.</strong> If a machine fits through the gate, digging is quick. If not, it is done by hand."
+    ]
+   ],
+   [
+    "h2",
+    "Spend it in this order"
+   ],
+   [
+    "ol",
+    [
+     "Drainage, footings and base. You cannot fix these later without tearing out what is on top.",
+     "Gas, electrical and water stubs, even for a phase you have not decided on.",
+     "The slab and the roof.",
+     "The kitchen, the lighting and the turf."
+    ]
+   ],
+   [
+    "h2",
+    "Five questions for every bidder"
+   ],
+   [
+    "cards",
+    "ASK"
+   ],
+   [
+    "h2",
+    "How we price"
+   ],
+   [
+    "p",
+    "We visit, measure and draw it. Then you get footings, materials, labor and permits as separate lines, so you can compare bids or take something out. The visit is free. <a href=\"/book/\">Book one here</a>."
+   ],
+   [
+    "h2",
+    "Sources"
+   ],
+   [
+    "p",
+    "Read on January 1, 2027. Cost guides update without notice, so check the links for current figures."
+   ],
+   [
+    "ul",
+    [
+     "<a href=\"https://www.angi.com/articles/how-much-does-it-cost-install-patio/tx/dallas\">Angi: patio costs in Dallas</a> (patios, patio covers, pergolas, drainage, demolition)",
+     "<a href=\"https://www.angi.com/articles/how-much-does-it-cost-build-deck/tx/dallas\">Angi: deck costs in Dallas</a>",
+     "<a href=\"https://www.angi.com/articles/cedar-fence-cost.htm\">Angi: cedar fence costs</a>",
+     "<a href=\"https://homeguide.com/costs/outdoor-kitchen-cost\">HomeGuide: outdoor kitchen costs</a>",
+     "<a href=\"https://homeguide.com/tx/dallas/artificial-turf-installation/\">HomeGuide: artificial turf installation</a>",
+     "<a href=\"https://www.dmagazine.com/publications/d-home/2021/january-february/d-homes-honest-guide-to-an-outdoor-remodel/\">D Home: guide to an outdoor remodel</a>"
+    ]
+   ]
+  ],
+  "faq": []
  }
 }

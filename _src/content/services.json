@@ -96,10 +96,10 @@
   ]
  },
  "pergolas-patio-covers": {
-  "title": "Custom Pergolas & Patio Covers in Dallas | Cedar & Louvered | New Image",
-  "desc": "Cedar, steel and louvered pergolas and roofed patio covers in Dallas–Fort Worth, on concrete footings, with permits and HOA paperwork handled.",
+  "title": "",
+  "desc": "Cedar, steel and louvered pergolas in Dallas–Fort Worth, freestanding or attached, on concrete footings, with permits and HOA paperwork handled.",
   "h1": "Custom pergolas built to stay square for decades.",
-  "lede": "Cedar, steel and louvered pergolas and solid patio covers, designed for your home and anchored on engineered footings, not surface brackets.",
+  "lede": "Cedar, steel and louvered pergolas, freestanding or attached to the house, set on concrete footings instead of surface brackets.",
   "blocks": [
    [
     "h2",
@@ -129,8 +129,8 @@
       "Tied into your home with a flashed ledger. Ideal for extending shade off a back door or existing covered patio."
      ],
      [
-      "Solid patio covers",
-      "Shingle- or metal-roofed covers that match your home, with gutters, ceiling fans, lights and outlets wired in."
+      "Need full rain cover?",
+      "A pergola filters sun. If you want to stay dry, look at a <a href=\"/services/outdoor-living/patio-covers/\">solid patio cover</a> instead."
      ],
      [
       "Louvered roof systems",
@@ -183,6 +183,14 @@
       "Built-in grill island under the structure with gas and power run to code."
      ]
     ]
+   ],
+   [
+    "h3",
+    "What a pergola costs"
+   ],
+   [
+    "p",
+    "Published guides put a basic attached wood pergola in Dallas at $28 to $35 per square foot installed, before footings in bad soil, electrical or a kitchen. See the sources and the other numbers in our <a href=\"/blog/outdoor-living-cost-dallas/\">Dallas outdoor living cost guide</a>. Your own price comes from a drawing and a line-item quote."
    ]
   ],
   "faq": [
@@ -791,6 +799,125 @@
    [
     "Will it damage my roof?",
     "No. The track mounts to the fascia, not the shingles, and we seal every penetration."
+   ]
+  ]
+ },
+ "patio-covers": {
+  "title": "",
+  "desc": "Solid patio covers and covered patios in Dallas–Fort Worth: shingle or metal roofs tied into your house, with fans, lights, permits and HOA handled.",
+  "h1": "",
+  "lede": "A real roof over the patio, matched to the house, so you can sit outside at 3 PM in July or in the rain.",
+  "blocks": [
+   [
+    "h2",
+    "Patio cover or pergola?"
+   ],
+   [
+    "p",
+    "A patio cover is a roof. It blocks sun and rain, and it can carry fans, lights and a TV. A pergola is open overhead. It softens the sun and costs less, but you will get wet. If the patio faces west or you plan to cook out there, most people are happier with the roof."
+   ],
+   [
+    "table",
+    [
+     [
+      "",
+      "Patio cover",
+      "Pergola"
+     ],
+     [
+      "Rain",
+      "Keeps it off",
+      "Lets it through, unless louvered"
+     ],
+     [
+      "Afternoon sun",
+      "Full shade under the roof",
+      "Partial, depends on rafter spacing"
+     ],
+     [
+      "Fans and lights",
+      "Wired into the ceiling",
+      "Possible, with outdoor-rated fixtures"
+     ],
+     [
+      "Light in the house",
+      "Darker by the windows it covers",
+      "Mostly unchanged"
+     ],
+     [
+      "Permit",
+      "Required in many DFW cities",
+      "Often required too"
+     ]
+    ]
+   ],
+   [
+    "h2",
+    "Three ways to roof it"
+   ],
+   [
+    "cards",
+    [
+     [
+      "Shed roof",
+      "One slope, falling away from the house. The simplest to build and to drain. Works under a low eave."
+     ],
+     [
+      "Gable",
+      "A peaked roof with an open truss. Taller, lets light in at the front, and looks like part of the house."
+     ],
+     [
+      "Freestanding",
+      "Its own four posts, away from the house. Good beside a pool or when the eave is too low to tie in."
+     ]
+    ]
+   ],
+   [
+    "h2",
+    "Where patio covers go wrong"
+   ],
+   [
+    "ul",
+    [
+     "<strong>The tie-in.</strong> Where the new roof meets the old wall needs flashing. Caulk alone will leak.",
+     "<strong>The slab.</strong> Most patio slabs were poured to walk on. Posts that hold up a roof need their own footings.",
+     "<strong>The water.</strong> A roof that size sheds a lot of rain in a storm. Plan the gutter and where it empties before the posts go in.",
+     "<strong>The low eave.</strong> On a single-story house, slope eats headroom fast. We measure the finished height at the outer beam before we draw anything."
+    ]
+   ],
+   [
+    "h2",
+    "Permits by city"
+   ],
+   [
+    "p",
+    "Dallas exempts some covers under 200 square feet on single-family lots. Plano and Frisco require a permit for patio covers. Fort Worth requires one for all accessory structures. The details and links to each city are in our <a href=\"/blog/dfw-patio-cover-pergola-fence-permits/\">DFW permit guide</a>. We prepare the drawings and submit them, and your HOA gets its own package."
+   ],
+   [
+    "h2",
+    "What a patio cover costs"
+   ],
+   [
+    "p",
+    "Angi lists custom patio covers in Dallas at $10,000 to $30,000 or more, with fans, lighting and misting pushing it up. Roof type, span, electrical and the tie-in to your house move the number most. Our <a href=\"/blog/outdoor-living-cost-dallas/\">Dallas cost guide</a> lists published prices for the other parts of a backyard."
+   ]
+  ],
+  "faq": [
+   [
+    "How long does it take to build a patio cover?",
+    "It depends on size, roof type and inspections. Permit review usually comes first and varies by city. Your quote includes a written timeline."
+   ],
+   [
+    "Can you match my existing roof?",
+    "We match the shingle or metal as closely as what is sold today allows. Older shingles fade, so expect a small difference at first."
+   ],
+   [
+    "Will a patio cover make the inside of my house dark?",
+    "It will cut light at the windows it covers. A gable roof, a higher beam or a skylight panel helps. We look at this from inside the house during the design visit."
+   ],
+   [
+    "Can I add an outdoor kitchen under it later?",
+    "Yes. Tell us now and we run the gas and electrical stubs before the slab is poured. Grill ventilation also affects ceiling height, so it is easier to plan for at the start."
    ]
   ]
  }

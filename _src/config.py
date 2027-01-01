@@ -4,10 +4,10 @@ NAME='New Image Outdoor Living'
 PHONE='(469) 952-9426'; TEL='+14699529426'
 EMAIL='caine.robbins@newimagedfw.com'
 HOURS='Monday to Friday, 8 AM to 5 PM'
-BRAND={
- 'mark':'/assets/mark-white.png','mark_dark':'/assets/mark-ink.png','name':'New Image','sub':'Outdoor Living',
- 'ink':'#1b211d','deep':'#1d2b23','deep2':'#28392f','stone':'#eceeea','line':'#d3d8d1','muted':'#56605a','accent':'#a8461d','accent_dark':'#8b3815',
- 'font':'Albert Sans','font_file':'albert-sans-latin-wght-normal.woff2',
+BRAND={ # Slate + sand, picked by the owner 2027-01-01. Accent (sand) goes on slate with dark text; gold is its version for light backgrounds, never small text.
+ 'mark':'/assets/mark-on-light.svg','mark_dark':'/assets/mark-on-dark.svg','name':'New Image','sub':'Outdoor Living',
+ 'ink':'#1f2c38','deep':'#48627a','deep2':'#3a5166','night':'#1f2c38','stone':'#f6f2ea','line':'#d6dce2','muted':'#53626f','accent':'#f0d49c','accent_dark':'#f7e3b9','gold':'#b08d57',
+ 'font':'Instrument Sans','font_file':'instrument-sans-latin.woff2','head':'Jost','head_file':'jost-latin.woff2',
 }
 SOCIAL={'Instagram':'https://www.instagram.com/newimagedfw/','Facebook':'https://www.facebook.com/NewImageOutdoorLiving','TikTok':'https://www.tiktok.com/@newimageoutdoorliving'}
 MAPS='https://maps.google.com/maps?cid=14400759232333699607'
@@ -29,7 +29,8 @@ REVIEWS=[
 ]
 S='/services/outdoor-living/'
 SERVICES=[ # slug, nav name, h1, title, one line, hero photo, gallery photos
- ('pergolas-patio-covers','Pergolas and patio covers','Pergolas and patio covers in Dallas–Fort Worth','Pergola & Patio Cover Builder in Dallas–Fort Worth','Cedar, steel and louvered shade on concrete footings.','pergola-dining-kitchen',['covered-patio-cedar-posts','attached-pergola-brick','gable-patio-cover','pergola-beam-detail']),
+ ('patio-covers','Patio covers','Patio covers in Dallas–Fort Worth','Patio Cover Builder in Dallas–Fort Worth','A solid roof, tied into the house, with fans and lights.','covered-patio-cedar-posts',['covered-patio-cedar-side','gable-patio-cover','gable-patio-cover-build']),
+ ('pergolas-patio-covers','Pergolas','Pergola builder in Dallas–Fort Worth','Cedar Pergola Builder in Dallas–Fort Worth','Cedar, steel and louvered shade on concrete footings.','pergola-dining-kitchen',['attached-pergola-brick','attached-pergola-patio','poolside-pergola-kitchen','pergola-beam-detail']),
  ('outdoor-kitchens','Outdoor kitchens','Outdoor kitchens in Dallas–Fort Worth','Outdoor Kitchen Builder in Dallas–Fort Worth','Stone islands with gas, power and water run to code.','pergola-kitchen-pasture',['grill-island-limestone','poolside-pergola-kitchen','pergola-dining-kitchen','garden-pergola-view']),
  ('concrete-hardscaping','Concrete and stone','Patios, concrete and stonework in Dallas–Fort Worth','Patio, Concrete & Hardscape Contractor in Dallas','Stamped patios, walkways, walls and steps.','limestone-terrace-lighting',['stamped-patio-white-brick','pergola-stone-path','stepping-pads-turf','stamped-walk-turf']),
  ('decks-patios','Decks','Composite and cedar decks in Dallas–Fort Worth','Deck Builder in Dallas–Fort Worth | Composite & Cedar','Solid frames, clean borders, railings that match the house.','composite-deck-stone-wall',['composite-deck-rail','composite-deck-stairs','composite-deck-pattern','cedar-deck']),
@@ -59,7 +60,7 @@ CITIES={ # slug: name, photos, nearby
 }
 AR='/service-areas/'
 REDIRECTS={ # every address either old site ever used
- '/services/':S,'/services/covered-patios/':S+'pergolas-patio-covers/','/services/pergolas/':S+'pergolas-patio-covers/','/services/outdoor-kitchens/':S+'outdoor-kitchens/','/services/fire-features/':S+'fire-pits-features/','/services/hardscape/':S+'concrete-hardscaping/','/services/decks/':S+'decks-patios/','/services/fences/':S+'fencing/','/services/lighting-and-audio/':S+'outdoor-lighting/',
+ '/services/':S,'/services/covered-patios/':S+'patio-covers/','/services/pergolas/':S+'pergolas-patio-covers/','/services/outdoor-kitchens/':S+'outdoor-kitchens/','/services/fire-features/':S+'fire-pits-features/','/services/hardscape/':S+'concrete-hardscaping/','/services/decks/':S+'decks-patios/','/services/fences/':S+'fencing/','/services/lighting-and-audio/':S+'outdoor-lighting/',
  '/highland-park/':AR+'highland-park/','/university-park/':AR+'university-park/','/preston-hollow/':AR+'preston-hollow/','/dallas/':AR+'dallas/','/quote/':'/book/','/thanks/':'/',
  AR+'arlington/':AR,AR+'garland/':AR,AR+'little-elm/':AR,
  AR+'westlake/outdoor-living/pergolas-patio-covers/':AR+'westlake/',AR+'sachse/outdoor-living/pergolas-patio-covers/':AR+'sachse/',AR+'university-park/outdoor-living/decks-patios/':AR+'university-park/',
